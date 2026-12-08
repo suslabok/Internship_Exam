@@ -28,15 +28,11 @@
 /* Small reusable classes */
 @layer components {
   .btn-primary,
-  .btn-plain,
   .btn-danger {
     @apply inline-flex items-center justify-center rounded-lg px-4 py-2.5 font-semibold;
   }
   .btn-primary {
     @apply bg-brand text-white hover:bg-ink;
-  }
-  .btn-plain {
-    @apply border border-line bg-white hover:border-brand;
   }
   .btn-danger {
     @apply text-danger hover:bg-danger/10;

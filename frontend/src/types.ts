@@ -23,3 +23,11 @@ export interface Task extends TaskInput {
   createdAt: string;
   updatedAt: string;
 }
+
+// Text shown in the UI for each value
+export const STATUS: Record<Status, string> = {
+  TODO: "To do",
+  IN_PROGRESS: "In progress",
+  DONE: "Done",
+};
+export const PRIORITY: Record<Priority, string> = { LOW: "Low", MEDIUM: "Medium", HIGH: "High" };
