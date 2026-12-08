@@ -3,9 +3,8 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from app.config import DATABASE_URL
 
-engine = create_engine(DATABASE_URL, echo=True)
-
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+engine = create_engine(DATABASE_URL)
+SessionLocal = sessionmaker(bind=engine)
 
 
 class Base(DeclarativeBase):
@@ -13,6 +12,7 @@ class Base(DeclarativeBase):
 
 
 def get_db():
+    """Give each request its own session and always close it afterwards."""
     db = SessionLocal()
     try:
         yield db

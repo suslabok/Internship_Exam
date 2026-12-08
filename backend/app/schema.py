@@ -14,7 +14,7 @@ Status = strawberry.enum(models.Status)
 Priority = strawberry.enum(models.Priority)
 
 
-#  GraphQL types 
+# GraphQL types 
 
 @strawberry.type(name="User")
 class UserType:  # password_hash is left out on purpose
@@ -50,7 +50,7 @@ class TaskInput:
     due_date: date | None = None
 
 
-#  Helpers
+# Helpers
 
 def error(message: str, code: str) -> GraphQLError:
     return GraphQLError(message, extensions={"code": code})
@@ -94,7 +94,7 @@ def clean_task(data: TaskInput) -> dict:
     }
 
 
-#  Queries 
+# Queries
 
 @strawberry.type
 class Query:
@@ -117,7 +117,7 @@ class Query:
         return get_own_task(info, id)
 
 
-# ---------- Mutations ----------
+# Mutations 
 
 @strawberry.type
 class Mutation:
